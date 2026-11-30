@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www\\.(?<host>.+)" }],
+      "destination": "https://:host/:path*",
+      "statusCode": 301
+    },
+    { "source": "/:slug/", "destination": "/:slug", "statusCode": 301 },
+    { "source": "/index", "destination": "/", "statusCode": 301 },
+    { "source": "/contato", "destination": "/consultar-data", "statusCode": 301 },
+    { "source": "/espaco", "destination": "/o-espaco", "statusCode": 301 },
+    { "source": "/fotos", "destination": "/galeria", "statusCode": 301 },
+    { "source": "/casamento", "destination": "/casamentos", "statusCode": 301 },
+    { "source": "/outros-eventos", "destination": "/eventos", "statusCode": 301 }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

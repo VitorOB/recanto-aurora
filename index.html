@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <title>Recanto Aurora</title>
+    <!--head-->
+    <script>
+      // Marca que o JS está ativo: só então as revelações ao rolar escondem algo.
+      // Se o app não iniciar em 4 s, a marca sai e todo o conteúdo aparece.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!window.__appReady) root.classList.remove("js");
+        }, 4000);
+      })();
+    </script>
+    <script type="application/ld+json" id="json-ld"><!--json-ld--></script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
