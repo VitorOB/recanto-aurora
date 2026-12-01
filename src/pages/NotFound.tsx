@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <PageHero hero={page.hero}>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link to="/" className={btn.light}>
+        <Link to="/" className={btn.champagne}>
           {page.homeCta}
         </Link>
         <Link to={navCta.to} className={btn.outlineLight}>

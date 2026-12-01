@@ -41,7 +41,7 @@ function Layout() {
     <>
       <a
         href="#conteudo"
-        className="fixed left-4 top-3 z-[70] -translate-y-24 bg-ink px-4 py-3 text-sm font-semibold text-cream transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[70] -translate-y-24 bg-forest px-4 py-3 text-sm font-medium text-porcelain transition-transform focus:translate-y-0"
       >
         {ui.skipToContent}
       </a>

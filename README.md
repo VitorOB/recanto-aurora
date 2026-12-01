@@ -40,8 +40,10 @@ Cada foto da lista `photos` tem `src`, `width`, `height`, `alt`, `caption` e `ca
 
 ## Cores e fontes
 
-Em `src/index.css`, no bloco `@theme`: `--color-cream` (fundo), `--color-sand` (bege), `--color-ink` (texto), `--color-accent` (verde-oliva dos botões). Há uma alternativa dourada comentada.
-Fontes: Playfair Display (títulos) e Manrope (texto).
+Em `src/index.css`, no bloco `@theme`: `--color-porcelain` (fundo), `--color-linen` (fundo alternativo), `--color-forest` (seções escuras e botões), `--color-champagne` e `--color-gold` (acentos). Há uma alternativa vinho comentada.
+Fontes: Bodoni Moda (títulos) e Jost (texto).
+
+Para usar um vídeo no topo da página inicial, coloque o arquivo `.mp4` (curto, sem som) em `public/` e preencha `pages.home.hero.video` no `siteConfig.ts`. A foto vira a capa do vídeo.
 
 ## Antes de entregar a um cliente real (SEO local)
 

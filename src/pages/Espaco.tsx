@@ -1,6 +1,6 @@
-import { faqs, nav, pages, spaces, ui, whatsappMessages } from "../content/siteConfig";
+import { faqs, nav, pages, photos, spaces, ui, whatsappMessages } from "../content/siteConfig";
 import { whatsappLink } from "../lib/whatsapp";
-import { AmenitiesGrid, FinalCta, IncludedSection, RainSection } from "../components/Blocks";
+import { AmenitiesList, FinalCta, IncludedSection, RainSection } from "../components/Blocks";
 import { btn } from "../components/buttons";
 import { Faq } from "../components/Faq";
 import { Marked } from "../components/Marked";
@@ -11,62 +11,81 @@ import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const page = pages.espaco;
 const formats = ["dinner", "cocktail", "auditorium"] as const;
+const container = "mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14";
+const shapes = ["arch", "rect", "soft"] as const;
 
 export default function Espaco() {
   return (
     <>
       <PageHero hero={page.hero} crumb={nav[1].label} />
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading title={page.spacesTitle} text={page.spacesText} />
-          <div className="mt-14 space-y-20 md:space-y-28">
-            {spaces.map((space, i) => (
-              <article key={space.name} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-                <div className={i % 2 === 1 ? "md:order-2" : ""} data-reveal>
-                  <Picture src={space.image} alt={space.imageAlt} width={4} height={3} sizes="(min-width: 768px) 540px, 100vw" />
-                </div>
-                <div data-reveal>
-                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-3 text-[1.7rem] leading-tight md:text-[2.2rem]">{space.name}</h3>
-                  <p className="mt-4 leading-relaxed text-ink-soft">{space.description}</p>
-                  <table className="mt-7 w-full border-collapse text-left text-sm">
-                    <caption className="sr-only">
-                      {ui.capacityLabel}: {space.name}
-                    </caption>
-                    <thead>
-                      <tr className="border-b border-ink/70">
-                        {formats.map((format) => (
-                          <th key={format} scope="col" className="pb-2 pr-3 font-semibold">
-                            {ui.formatsLabel[format]}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr className="border-b border-line">
-                        {formats.map((format) => (
-                          <td key={format} className="py-3 pr-3 text-ink-soft">
-                            <Marked text={space.capacity[format]} /> {ui.guestsUnit}
-                          </td>
-                        ))}
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-            ))}
+      <section className="py-28 lg:py-40">
+        <div className={container}>
+          <SectionHeading label={page.spacesLabel} title={page.spacesTitle} text={page.spacesText} />
+          <div className="mt-20 space-y-28 lg:mt-28 lg:space-y-40">
+            {spaces.map((space, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <article key={space.name} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+                  <div className={`${flip ? "lg:order-2 lg:col-span-6 lg:col-start-7" : "lg:col-span-6"}`}>
+                    <Picture
+                      src={space.image}
+                      alt={space.imageAlt}
+                      width={4}
+                      height={shapes[i] === "arch" ? 4.8 : 3.4}
+                      shape={shapes[i]}
+                      reveal
+                      zoom
+                      sizes="(min-width: 1024px) 640px, 100vw"
+                    />
+                  </div>
+                  {/* Texto deslocado: no desktop avança por cima da borda da foto */}
+                  <div
+                    className={`relative bg-porcelain lg:col-span-5 lg:py-12 ${
+                      flip ? "lg:order-1 lg:col-start-1 lg:-mr-24 lg:pr-16" : "lg:col-start-7 lg:-ml-24 lg:pl-16"
+                    }`}
+                    data-reveal
+                  >
+                    <p className="font-serif text-[1.05rem] italic text-gold">{space.summary}</p>
+                    <h3 className="mt-4 text-[2.4rem] leading-tight lg:text-[3.4rem]">{space.name}</h3>
+                    <p className="mt-5 max-w-md leading-[1.75] text-ink-soft">{space.description}</p>
+                    <table className="mt-9 w-full max-w-md border-collapse text-left">
+                      <caption className="sr-only">
+                        {ui.capacityLabel}: {space.name}
+                      </caption>
+                      <thead>
+                        <tr>
+                          {formats.map((format) => (
+                            <th key={format} scope="col" className="pb-2 pr-4 font-serif text-[1rem] font-normal italic text-gold">
+                              {ui.formatsLabel[format]}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="border-t border-ink/15">
+                          {formats.map((format) => (
+                            <td key={format} className="pr-4 pt-3 font-serif text-[1.5rem]">
+                              <Marked text={space.capacity[format]} />
+                              <span className="ml-1.5 font-sans text-[0.85rem] text-ink-soft">{ui.guestsUnit}</span>
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading title={page.amenitiesTitle} />
-          <div className="mt-12">
-            <AmenitiesGrid />
+      <section className="bg-linen py-28 lg:py-36">
+        <div className={`${container} grid gap-14 lg:grid-cols-12 lg:gap-8`}>
+          <SectionHeading label={page.amenitiesLabel} title={page.amenitiesTitle} size="md" className="lg:col-span-4" />
+          <div className="lg:col-span-7 lg:col-start-6">
+            <AmenitiesList />
           </div>
         </div>
       </section>
@@ -74,11 +93,11 @@ export default function Espaco() {
       <IncludedSection />
       <RainSection />
 
-      <section className="bg-sand py-16 md:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8" data-reveal>
+      <section className="py-28 lg:py-36">
+        <div className={`${container} flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between`} data-reveal>
           <div>
-            <h2 className="text-[1.6rem] leading-tight md:text-[2rem]">{page.visitTitle}</h2>
-            <p className="mt-2 text-ink-soft">{page.visitText}</p>
+            <h2 className="text-[2.3rem] leading-tight sm:text-5xl">{page.visitTitle}</h2>
+            <p className="mt-4 text-ink-soft">{page.visitText}</p>
           </div>
           <a href={whatsappLink(whatsappMessages.visit)} target="_blank" rel="noopener noreferrer" className={btn.primary}>
             <WhatsAppIcon />
@@ -88,7 +107,9 @@ export default function Espaco() {
         </div>
       </section>
 
-      <Faq title={page.faqTitle} items={faqs.espaco} />
+      <div className="border-t border-ink/10">
+        <Faq title={page.faqTitle} items={faqs.espaco} image={{ src: photos[12].src, alt: photos[12].alt }} />
+      </div>
       <FinalCta />
     </>
   );

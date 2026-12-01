@@ -1,29 +1,39 @@
+import type { ReactNode } from "react";
 import { Marked } from "./Marked";
 
-interface SectionHeadingProps {
-  eyebrow?: string;
-  title: string;
-  text?: string;
-  align?: "left" | "center";
-  id?: string;
-  tone?: "light" | "dark";
+/** Rótulo pequeno acima do título: fio dourado + palavra em itálico. */
+export function Label({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+  return (
+    <p className={`flex items-center gap-4 font-serif text-[1.05rem] italic ${tone === "dark" ? "text-champagne" : "text-gold"}`}>
+      <span aria-hidden="true" className="h-px w-10 bg-current" />
+      {children}
+    </p>
+  );
 }
 
-export function SectionHeading({ eyebrow, title, text, align = "left", id, tone = "light" }: SectionHeadingProps) {
-  const center = align === "center" ? "mx-auto text-center" : "";
-  const muted = tone === "dark" ? "text-cream/75" : "text-ink-soft";
+interface SectionHeadingProps {
+  label?: string;
+  title: string;
+  text?: string;
+  id?: string;
+  tone?: "light" | "dark";
+  size?: "lg" | "md";
+  className?: string;
+}
+
+export function SectionHeading({ label, title, text, id, tone = "light", size = "lg", className = "" }: SectionHeadingProps) {
+  const muted = tone === "dark" ? "text-porcelain/75" : "text-ink-soft";
   return (
-    <div className={`max-w-2xl ${center}`} data-reveal>
-      {eyebrow && (
-        <p className={`mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] ${tone === "dark" ? "text-accent-soft" : "text-accent"}`}>
-          {eyebrow}
-        </p>
-      )}
-      <h2 id={id} className="text-[1.75rem] leading-[1.18] md:text-[2.6rem]">
+    <div className={`max-w-2xl ${className}`} data-reveal>
+      {label && <Label tone={tone}>{label}</Label>}
+      <h2
+        id={id}
+        className={`mt-6 leading-[1.06] ${size === "lg" ? "text-[2.35rem] sm:text-5xl lg:text-[4rem]" : "text-[2rem] sm:text-[2.6rem] lg:text-5xl"}`}
+      >
         <Marked text={title} />
       </h2>
       {text && (
-        <p className={`mt-5 text-base leading-relaxed md:text-lg ${muted}`}>
+        <p className={`mt-6 max-w-xl text-[1.0625rem] leading-[1.75] ${muted}`}>
           <Marked text={text} />
         </p>
       )}

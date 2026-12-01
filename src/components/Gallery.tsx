@@ -9,18 +9,37 @@ type Filter = "todos" | PhotoCategory;
 
 interface GalleryProps {
   photos: Photo[];
-  /** Mostra os botões Todos, Cerimônia, Recepção, Decoração, Espaço */
+  /** Mostra os filtros Todos, Cerimônia, Recepção, Decoração, Espaço */
   filters?: boolean;
-  /** Colunas no desktop */
-  columns?: 2 | 3;
+  /** Nome da lista para leitores de tela */
+  label: string;
+  tone?: "light" | "dark";
 }
 
 const categoryOrder: PhotoCategory[] = ["cerimonia", "recepcao", "decoracao", "espaco"];
 
-/** Grade em estilo masonry, com filtros e lightbox. */
-export function Gallery({ photos, filters = false, columns = 3 }: GalleryProps) {
+/**
+ * Mosaico de 6 em 6 no desktop: uma foto grande (7 colunas x 2 linhas),
+ * duas ao lado e três embaixo. Classes fixas para o Tailwind encontrar.
+ */
+const mosaic = [
+  "md:col-span-7 md:row-span-2",
+  "md:col-span-5",
+  "md:col-span-5",
+  "md:col-span-4",
+  "md:col-span-4",
+  "md:col-span-4",
+];
+
+/**
+ * Galeria: carrossel de foto grande no celular (rolagem nativa com snap)
+ * e mosaico com tamanhos diferentes no desktop. Toque ou clique abre o lightbox.
+ */
+export function Gallery({ photos, filters = false, label, tone = "light" }: GalleryProps) {
   const [filter, setFilter] = useState<Filter>("todos");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
+  const trackRef = useRef<HTMLUListElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const visible = useMemo(
@@ -35,37 +54,50 @@ export function Gallery({ photos, filters = false, columns = 3 }: GalleryProps) 
       .map((id) => ({ id, label: ui.categories[id] })),
   ];
 
+  const changeFilter = (next: Filter) => {
+    setFilter(next);
+    setActive(0);
+    trackRef.current?.scrollTo({ left: 0 });
+  };
+
+  // Foto atual do carrossel (celular), para o contador.
+  const onScroll = () => {
+    const track = trackRef.current;
+    const first = track?.firstElementChild as HTMLElement | null;
+    if (!track || !first) return;
+    const step = first.offsetWidth + 12;
+    setActive(Math.min(visible.length - 1, Math.max(0, Math.round(track.scrollLeft / step))));
+  };
+
   const close = () => {
     const last = openIndex;
     setOpenIndex(null);
     // Devolve o foco à foto que estava aberta (pode ter mudado com as setas).
-    if (last !== null) {
-      requestAnimationFrame(() => buttonRefs.current[last]?.focus({ preventScroll: false }));
-    }
+    if (last !== null) requestAnimationFrame(() => buttonRefs.current[last]?.focus({ preventScroll: true }));
   };
 
-  const columnClass = columns === 3 ? "columns-2 lg:columns-3" : "columns-2";
-  const sizesAttr = columns === 3 ? "(min-width: 1024px) 380px, (min-width: 768px) 46vw, 48vw" : "(min-width: 768px) 46vw, 48vw";
+  const dark = tone === "dark";
+  const current = visible[active];
 
   return (
     <div>
       {filters && (
-        <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-center md:justify-between">
+        <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div
             role="group"
             aria-label={ui.gallery.filtersLabel}
-            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
+            className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 sm:mx-0 sm:px-0"
           >
             {options.map((option) => {
-              const active = filter === option.id;
+              const isActive = filter === option.id;
               return (
                 <button
                   key={option.id}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(option.id)}
-                  className={`min-h-11 shrink-0 rounded-full border px-5 text-[0.8rem] font-semibold tracking-wide transition-colors duration-300 ${
-                    active ? "border-ink bg-ink text-cream" : "border-line text-ink-soft hover:border-ink hover:text-ink"
+                  aria-pressed={isActive}
+                  onClick={() => changeFilter(option.id)}
+                  className={`relative min-h-11 shrink-0 font-serif text-[1.35rem] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out ${
+                    isActive ? "italic text-ink after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-ink"
                   }`}
                 >
                   {option.label}
@@ -73,15 +105,24 @@ export function Gallery({ photos, filters = false, columns = 3 }: GalleryProps) 
               );
             })}
           </div>
-          <p className="text-sm text-ink-soft" aria-live="polite">
+          <p className="text-[0.95rem] text-ink-soft" aria-live="polite">
             {fillTemplate(ui.gallery.showing, { total: String(visible.length) })}
           </p>
         </div>
       )}
 
-      <ul className={`masonry ${columnClass}`} key={filter}>
+      <ul
+        ref={trackRef}
+        onScroll={onScroll}
+        aria-label={label}
+        key={filter}
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-flow-dense md:grid-cols-12 md:gap-4 md:overflow-visible md:px-0 md:auto-rows-[15rem] lg:auto-rows-[19rem]"
+      >
         {visible.map((photo, i) => (
-          <li key={photo.src} className="animate-[fade-up_0.6s_var(--ease-soft)_both]" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+          <li
+            key={photo.src}
+            className={`w-[82vw] shrink-0 snap-start sm:w-[60vw] md:w-auto md:motion-safe:animate-[fade-in_0.6s_var(--ease-out)_both] ${mosaic[i % 6]}`}
+          >
             <button
               ref={(el) => {
                 buttonRefs.current[i] = el;
@@ -89,20 +130,20 @@ export function Gallery({ photos, filters = false, columns = 3 }: GalleryProps) 
               type="button"
               onClick={() => setOpenIndex(i)}
               aria-haspopup="dialog"
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[2px] text-left"
+              className="group relative block aspect-[4/5] w-full cursor-zoom-in text-left md:aspect-auto md:h-full"
             >
               <Picture
                 src={photo.src}
                 alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                widths={sizes.thumb}
-                sizes={sizesAttr}
-                imgClassName="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
+                widths={i % 6 === 0 ? sizes.card : sizes.thumb}
+                sizes={i % 6 === 0 ? "(min-width: 768px) 58vw, 82vw" : "(min-width: 768px) 40vw, 82vw"}
+                fill
+                zoom
+                shape="rect"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/70 to-transparent px-3 pb-3 pt-10 text-[0.8rem] font-medium text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-forest-deep/70 to-transparent px-5 pb-4 pt-14 font-serif text-[1.1rem] italic text-porcelain opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
               >
                 {photo.caption}
               </span>
@@ -111,9 +152,23 @@ export function Gallery({ photos, filters = false, columns = 3 }: GalleryProps) 
         ))}
       </ul>
 
-      {openIndex !== null && (
-        <Lightbox photos={visible} index={openIndex} onChange={setOpenIndex} onClose={close} />
+      {/* Contador e legenda do carrossel (só no celular) */}
+      {current && (
+        <div className={`mt-5 flex items-baseline justify-between gap-4 md:hidden ${dark ? "text-porcelain/80" : "text-ink-soft"}`}>
+          <p className="font-serif text-[1.05rem] italic">{current.caption}</p>
+          <p className="shrink-0 text-[0.9rem] tabular-nums" aria-hidden="true">
+            {fillTemplate(ui.gallery.counter, { atual: String(active + 1), total: String(visible.length) })}
+          </p>
+        </div>
       )}
+      <div aria-hidden="true" className={`mt-3 h-px md:hidden ${dark ? "bg-porcelain/15" : "bg-ink/10"}`}>
+        <div
+          className={`h-px transition-[width] duration-300 ease-out ${dark ? "bg-champagne" : "bg-gold"}`}
+          style={{ width: `${((active + 1) / Math.max(visible.length, 1)) * 100}%` }}
+        />
+      </div>
+
+      {openIndex !== null && <Lightbox photos={visible} index={openIndex} onChange={setOpenIndex} onClose={close} />}
     </div>
   );
 }

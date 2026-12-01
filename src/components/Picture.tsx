@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { imageSrcSet, imageUrl, sizes as sizePresets } from "../lib/images";
 
 interface PictureProps {
@@ -14,13 +14,22 @@ interface PictureProps {
   fill?: boolean;
   /** Foto do topo: carrega já, sem lazy loading. */
   priority?: boolean;
+  /** Recorte: retângulo, arco ou cantos suaves */
+  shape?: "rect" | "arch" | "soft";
+  /** Cortina ao entrar na tela (uma vez) */
+  reveal?: boolean;
+  revealDelay?: number;
+  /** Zoom lento ao passar o mouse */
+  zoom?: boolean;
   className?: string;
   imgClassName?: string;
 }
 
+const shapes = { rect: "rounded-[3px]", arch: "arch", soft: "rounded-[18px]" };
+
 /**
- * Foto com placeholder (fundo bege com brilho) até carregar,
- * lazy loading, srcset em WebP e proporção reservada (sem "pulos" na página).
+ * Foto com placeholder até carregar, lazy loading, srcset em WebP
+ * e proporção reservada (a página não "pula").
  */
 export function Picture({
   src,
@@ -31,6 +40,10 @@ export function Picture({
   height,
   fill = false,
   priority = false,
+  shape = "rect",
+  reveal = false,
+  revealDelay = 0,
+  zoom = false,
   className = "",
   imgClassName = "",
 }: PictureProps) {
@@ -44,12 +57,17 @@ export function Picture({
   }, [src]);
 
   const middle = widths[Math.floor(widths.length / 2)];
-  const frameStyle = !fill && width && height ? { aspectRatio: `${width} / ${height}` } : undefined;
+  const style: CSSProperties = {};
+  if (!fill && width && height) style.aspectRatio = `${width} / ${height}`;
+  if (revealDelay) (style as Record<string, string>)["--reveal-delay"] = `${revealDelay}ms`;
 
   return (
     <div
-      className={`photo-frame overflow-hidden ${fill ? "absolute inset-0" : "relative"} ${loaded ? "is-loaded" : ""} ${className}`}
-      style={frameStyle}
+      className={`photo-frame overflow-hidden ${fill ? "absolute inset-0" : "relative"} ${shapes[shape]} ${zoom ? "zoom" : ""} ${
+        loaded ? "is-loaded" : ""
+      } ${className}`}
+      style={style}
+      data-reveal={reveal ? "image" : undefined}
     >
       <img
         ref={imgRef}
@@ -62,6 +80,7 @@ export function Picture({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
+        draggable={false}
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={`h-full w-full object-cover ${imgClassName}`}

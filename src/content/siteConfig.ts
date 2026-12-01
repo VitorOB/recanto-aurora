@@ -49,6 +49,8 @@ export interface PageHero {
   subtitle: string;
   image: string;
   imageAlt: string;
+  /** Vídeo opcional (.mp4, sem som, curto). Se vazio, usa a foto. A foto vira a capa do vídeo. */
+  video?: string;
 }
 
 /* ───────────── Helpers de imagem ───────────── */
@@ -64,7 +66,7 @@ export const site = {
   lang: "pt-BR",
   locale: "pt_BR",
   /** Cor da barra do navegador no celular */
-  themeColor: "#faf7f2",
+  themeColor: "#142b22",
 };
 
 /**
@@ -163,6 +165,7 @@ export const ui = {
     next: "Próxima foto",
     dialogLabel: "Foto ampliada",
     showing: "{total} fotos",
+    swipeHint: "Deslize para ver as fotos",
   },
   categories: {
     cerimonia: "Cerimônia",
@@ -417,6 +420,7 @@ export const spaces = [
 /* ───────────── Incluso x à parte ───────────── */
 
 export const included = {
+  label: "Na locação",
   title: "O que está incluso, sem letras miúdas",
   text: "Você sabe desde o começo o que vem com a locação e o que é contratado à parte.",
   includedTitle: "Incluso na locação",
@@ -584,12 +588,23 @@ export const pages = {
       ogImageAlt: "Jardim do Recanto Aurora montado para cerimônia de casamento",
     } satisfies PageSeo,
     hero: {
-      eyebrow: `Espaço para eventos em ${business.address.city}`,
-      title: "Casamentos e celebrações em um espaço que você pode conhecer antes de visitar",
-      subtitle: `Jardim para cerimônia, salão para recepção e área coberta para dias de chuva. Até ${facts.maxGuests} convidados.`,
+      eyebrow: "Espaço para casamentos e eventos",
+      title: `Casamentos e celebrações em ${business.address.city}`,
+      subtitle: `Um espaço que você pode conhecer antes de visitar: jardim para a cerimônia, salão para a festa e área coberta para dias de chuva. Até ${facts.maxGuests} convidados.`,
       image: unsplash("1469371670807-013ccf25f16a"),
       imageAlt: "Corredor da cerimônia ao ar livre com cadeiras de madeira e arranjos de rosas",
+      video: "",
     } satisfies PageHero,
+    intro: {
+      label: "O espaço",
+      title: "Um lugar para celebrar do jeito que você viu nas fotos",
+      text: "Jardim, salão e área coberta no mesmo endereço. Você sabe quantas pessoas cabem em cada ambiente e o que vem incluso desde a primeira conversa.",
+      cta: "Conhecer o espaço",
+      image: unsplash("1546032996-6dfacbacbf3f"),
+      imageAlt: "Noivos abraçados, cobertos pelo véu, em um campo ao entardecer",
+      detailImage: unsplash("1515934751635-c81c6bc9a2d8"),
+      detailImageAlt: "Duas alianças douradas sobre um buquê de rosas cor-de-rosa",
+    },
     primaryCta: "Consultar data no WhatsApp",
     secondaryCta: "Ver fotos do espaço",
     facts: [
@@ -599,17 +614,22 @@ export const pages = {
       { value: "Plano B", label: "área coberta para chuva" },
     ],
     gallery: {
+      label: "Galeria",
       title: "Veja o espaço como ele é",
       text: "Fotos de eventos realizados aqui, organizadas por ambiente.",
       cta: "Ver galeria completa",
     },
     spaces: {
+      label: "Ambientes",
       title: "Três ambientes, um só endereço",
       text: "Cada ambiente tem uma função e uma capacidade própria.",
       cta: "Conhecer a estrutura completa",
     },
     events: {
+      label: "Celebrações",
       title: "Para que tipo de celebração?",
+      image: unsplash("1583939003579-730e3918a45a"),
+      imageAlt: "Noivos saindo da cerimônia sob chuva de pétalas",
       items: [
         { label: "Casamentos", text: "Cerimônia e recepção no mesmo lugar.", to: "/casamentos" },
         { label: "Aniversários e 15 anos", text: "Festas para a família e os amigos.", to: "/eventos#aniversarios" },
@@ -618,6 +638,7 @@ export const pages = {
       ],
     },
     rain: {
+      label: "Plano B",
       title: "E se chover?",
       text: `A cerimônia vai para o Salão das janelas, que é coberto e recebe a mesma montagem. A decisão é tomada com você até ${facts.rainDecisionDeadline} antes do evento.`,
       image: unsplash("1513278974582-3e1b4a4fa21e"),
@@ -628,7 +649,8 @@ export const pages = {
       cta: "Ver avaliações no Google",
     },
     steps: {
-      title: "Como funciona",
+      label: "Como funciona",
+      title: "Da primeira mensagem à data reservada",
       items: [
         { title: "Consulte a data", text: "Mande a data, o tipo de evento e o número de convidados pelo WhatsApp." },
         { title: "Visite o espaço", text: "Agende uma visita para conhecer os ambientes pessoalmente." },
@@ -653,9 +675,11 @@ export const pages = {
       image: unsplash("1510076857177-7470076d4098"),
       imageAlt: "Salão com estrutura de madeira, tecidos brancos no teto e lustre de cristal",
     } satisfies PageHero,
+    spacesLabel: "Ambientes",
     spacesTitle: "Os ambientes",
     spacesText: "A capacidade muda conforme o formato do evento. Use a tabela como referência e confirme na visita.",
-    amenitiesTitle: "Estrutura",
+    amenitiesLabel: "Estrutura",
+    amenitiesTitle: "Pensado para o dia funcionar",
     visitTitle: "Prefere ver de perto?",
     visitText: "Agende uma visita e conheça cada ambiente com calma.",
     visitCta: "Agendar visita pelo WhatsApp",
@@ -698,9 +722,13 @@ export const pages = {
       image: unsplash("1591604466107-ec97de577aff"),
       imageAlt: "Noivos abraçados à beira de um lago com árvores de folhas douradas",
     } satisfies PageHero,
+    introLabel: "Casamentos",
     introTitle: "Do sim à última música, no mesmo lugar",
+    introImage: unsplash("1523438885200-e635ba2c371e"),
+    introImageAlt: "Gazebo branco decorado com flores ao fim de um corredor de cadeiras brancas",
     introText:
       "Seus convidados não precisam trocar de endereço entre a cerimônia e a festa. A equipe do espaço acompanha a montagem, recebe os fornecedores e cuida para que o horário combinado seja cumprido.",
+    timelineLabel: "O dia",
     timelineTitle: "Como costuma ser o dia",
     timelineNote: "Roteiro de referência. Os horários são combinados com cada casal.",
     timeline: [
@@ -711,6 +739,7 @@ export const pages = {
       { time: "Noite", title: "Recepção e pista", text: "Jantar e festa no salão principal." },
       { time: facts.endTime, title: "Encerramento", text: "Fim do som, conforme o horário em contrato." },
     ],
+    galleryLabel: "Galeria",
     galleryTitle: "Casamentos realizados aqui",
     galleryCta: "Ver todas as fotos",
     testimonialsTitle: "O que dizem os casais",
@@ -783,6 +812,8 @@ export const pages = {
       image: unsplash("1522673607200-164d1b6ce486"),
       imageAlt: "Duas cadeiras brancas decoradas com flores sobre o gramado, à beira de um lago",
     } satisfies PageHero,
+    formLabel: "Consultar data",
+    contactLabel: "Contato",
     contactTitle: "Fale com a gente",
     addressTitle: "Endereço",
     phoneTitle: "Telefone e WhatsApp",
@@ -813,4 +844,6 @@ export const pages = {
 /** Títulos das seções e chamadas compartilhadas */
 export const shared = {
   finalCtaEyebrow: "Consultar data",
+  faqLabel: "Dúvidas",
+  testimonialsLabel: "Depoimentos",
 };

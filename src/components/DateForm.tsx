@@ -102,10 +102,10 @@ export function DateForm({ defaultType = "" }: { defaultType?: string }) {
   const { fields } = dateForm;
   const hasErrors = submitted && Object.keys(errors).length > 0;
   const fieldClass = (field: Field) =>
-    `mt-2 block min-h-12 w-full rounded-sm border bg-cream px-4 text-base text-ink transition-colors placeholder:text-ink-soft/70 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-      errors[field] ? "border-[#a3341f]" : "border-line"
+    `mt-1 block min-h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-[1.05rem] text-ink transition-colors duration-200 placeholder:text-ink-soft/60 focus:border-forest focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+      errors[field] ? "border-[#a3341f]" : "border-ink/25"
     }`;
-  const labelClass = "block text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-ink";
+  const labelClass = "block font-serif text-[1.05rem] italic text-gold";
   const errorText = (field: Field) =>
     errors[field] ? (
       <p id={`${id}-${field}-erro`} className="mt-2 text-sm text-[#a3341f]">
@@ -118,7 +118,7 @@ export function DateForm({ defaultType = "" }: { defaultType?: string }) {
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
       {hasErrors && (
         <p role="alert" className="text-sm font-semibold text-[#a3341f] sm:col-span-2">
           {dateForm.errors.summary}
@@ -170,7 +170,7 @@ export function DateForm({ defaultType = "" }: { defaultType?: string }) {
               </option>
             ))}
           </select>
-          <ChevronDown aria-hidden="true" strokeWidth={1.5} className="pointer-events-none absolute right-3.5 top-1/2 mt-1 h-5 w-5 -translate-y-1/2 text-ink-soft" />
+          <ChevronDown aria-hidden="true" strokeWidth={1.5} className="pointer-events-none absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-soft" />
         </div>
         {errorText("type")}
       </div>
@@ -220,11 +220,11 @@ export function DateForm({ defaultType = "" }: { defaultType?: string }) {
       </div>
 
       <div className="sm:col-span-2">
-        <button type="submit" className={`${btn.primary} w-full`}>
+        <button type="submit" className={`${btn.primary} mt-2 w-full`}>
           <WhatsAppIcon />
           {dateForm.submit}
         </button>
-        <p className="mt-4 text-center text-sm leading-relaxed text-ink-soft">{dateForm.note}</p>
+        <p className="mt-5 text-center text-[0.9rem] leading-relaxed text-ink-soft">{dateForm.note}</p>
         {sentUrl && (
           <p role="status" className="mt-3 text-center text-sm text-ink">
             {dateForm.success}{" "}

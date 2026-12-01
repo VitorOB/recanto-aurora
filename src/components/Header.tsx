@@ -13,9 +13,9 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Fundo sólido depois de rolar um pouco.
+  // O menu muda ao rolar: fundo sólido, mais baixo.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -62,24 +62,30 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
-        solid ? "bg-cream/95 text-ink shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : "bg-transparent text-cream"
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,color,box-shadow] duration-500 ease-out ${
+        solid
+          ? "bg-porcelain/92 text-ink shadow-[0_1px_0_rgb(31_38_34/0.08)] backdrop-blur-md"
+          : "bg-transparent text-porcelain"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
-        <Link to="/" className="font-serif text-[1.4rem] leading-none tracking-tight md:text-[1.6rem]">
+      <div
+        className={`mx-auto flex max-w-[88rem] items-center justify-between px-5 transition-[height] duration-500 ease-out sm:px-8 lg:px-14 ${
+          solid ? "h-16 lg:h-[4.5rem]" : "h-20 lg:h-24"
+        }`}
+      >
+        <Link to="/" className="font-serif text-[1.45rem] leading-none tracking-[-0.01em] lg:text-[1.7rem]">
           {business.name}
         </Link>
 
-        <nav aria-label={ui.navLabel} className="hidden items-center gap-8 lg:flex">
-          <ul className="flex items-center gap-7">
+        <nav aria-label={ui.navLabel} className="hidden items-center gap-10 lg:flex">
+          <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
                   end={item.to === "/"}
                   className={({ isActive }) =>
-                    `relative py-2 text-[0.82rem] font-medium tracking-wide transition-opacity hover:opacity-70 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${
+                    `relative py-2 text-[0.95rem] transition-opacity hover:opacity-70 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out ${
                       isActive ? "after:scale-x-100" : "after:scale-x-0"
                     }`
                   }
@@ -89,7 +95,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link to={navCta.to} className={solid ? btn.primary : btn.outlineLight}>
+          <Link to={navCta.to} className={`${solid ? btn.primary : btn.outlineLight} !min-h-11 !px-6`}>
             {navCta.label}
           </Link>
         </nav>
@@ -97,13 +103,13 @@ export function Header() {
         <button
           ref={toggleRef}
           type="button"
-          className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center lg:hidden"
           aria-expanded={open}
           aria-controls="menu-celular"
           aria-label={ui.menuOpen}
           onClick={() => setOpen(true)}
         >
-          <Menu aria-hidden="true" className="h-6 w-6" strokeWidth={1.5} />
+          <Menu aria-hidden="true" className="h-6 w-6" strokeWidth={1.25} />
         </button>
       </div>
 
@@ -114,29 +120,29 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label={ui.navLabel}
-          className="fixed inset-0 z-50 flex flex-col bg-cream text-ink lg:hidden"
+          className="on-dark fixed inset-0 z-50 flex flex-col bg-forest pt-[env(safe-area-inset-top)] text-porcelain motion-safe:animate-[menu-in_0.55s_var(--ease-in-out)_both] lg:hidden"
         >
-          <div className="flex h-16 items-center justify-between px-5">
-            <span className="font-serif text-[1.4rem] leading-none tracking-tight">{business.name}</span>
+          <div className="flex h-20 items-center justify-between px-5 sm:px-8">
+            <span className="font-serif text-[1.45rem] leading-none">{business.name}</span>
             <button
               type="button"
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center"
+              className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center"
               aria-label={ui.menuClose}
               onClick={() => setOpen(false)}
             >
-              <X aria-hidden="true" className="h-6 w-6" strokeWidth={1.5} />
+              <X aria-hidden="true" className="h-6 w-6" strokeWidth={1.25} />
             </button>
           </div>
-          <nav aria-label={ui.navLabel} className="flex flex-1 flex-col justify-between overflow-y-auto px-5 pb-8 pt-4">
-            <ul className="divide-y divide-line border-y border-line">
+          <nav aria-label={ui.navLabel} className="flex flex-1 flex-col justify-between overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6 sm:px-8">
+            <ul>
               {[...nav, navCta].map((item) => (
-                <li key={item.to}>
+                <li key={item.to} className="border-b border-porcelain/12">
                   <NavLink
                     to={item.to}
                     end={item.to === "/"}
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center py-4 font-serif text-[1.5rem] leading-tight ${isActive ? "text-accent" : ""}`
+                      `flex items-baseline justify-between py-4 font-serif text-[2.1rem] leading-tight ${isActive ? "italic text-champagne" : ""}`
                     }
                   >
                     {item.label}
@@ -144,7 +150,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn.primary} mt-8 w-full`}>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn.champagne} mt-10 w-full`}>
               <WhatsAppIcon />
               {ui.whatsappFloating}
               <span className="sr-only"> {ui.opensWhatsapp}</span>
