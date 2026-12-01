@@ -66,4 +66,4 @@ O `robots.txt` (que libera buscadores e robôs de IA) e o `sitemap.xml` são ger
 
 ## Créditos
 
-Fotos do [Unsplash](https://unsplash.com), de uso gratuito. Site desenvolvido por [Vitor Otávio](https://vitorportfolio-sites.vercel.app).
+Fotos do [Unsplash](https://unsplash.com), de uso gratuito. Site desenvolvido por [Vitor Otávio](https://portfolio.vitorotavio.workers.dev).

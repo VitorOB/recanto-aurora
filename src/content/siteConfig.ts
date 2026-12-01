@@ -180,7 +180,7 @@ export const ui = {
     directions: "Como chegar",
     creditPrefix: "Site desenvolvido por",
     creditName: "Vitor Otávio",
-    creditUrl: "https://vitorportfolio-sites.vercel.app",
+    creditUrl: "https://portfolio.vitorotavio.workers.dev",
     rights: "Todos os direitos reservados.",
   },
 };

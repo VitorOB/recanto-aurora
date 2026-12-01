@@ -189,7 +189,7 @@ Linguagem simples, sem promessa de resultado. Marcadores entre colchetes ficam n
 - Formulário curto (data, tipo, convidados, nome) → **Botão:** Consultar pelo WhatsApp
 
 ### 4.13 Rodapé
-Nome · endereço completo · telefone · horário de atendimento · link "Como chegar" · Instagram · navegação · "Site desenvolvido por Vitor Otávio" → https://vitorportfolio-sites.vercel.app
+Nome · endereço completo · telefone · horário de atendimento · link "Como chegar" · Instagram · navegação · "Site desenvolvido por Vitor Otávio" → https://portfolio.vitorotavio.workers.dev
 
 ### 4.14 Botão flutuante
 Ícone do WhatsApp fixo no canto inferior direito, com rótulo acessível "Conversar no WhatsApp".
