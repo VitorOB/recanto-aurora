@@ -187,7 +187,8 @@ export function jsonLd(route: RouteInfo): string {
       inLanguage: site.lang,
     },
   ];
-  if (route.path !== "/") graph.push(breadcrumbNode(route));
+  // Trilha só nas páginas internas indexáveis (a 404 fica sem).
+  if (route.path !== "/" && route.index) graph.push(breadcrumbNode(route));
   graph.push(...serviceNodes(route, url));
   if (route.faq?.length) graph.push(faqNode(route.faq, url));
 
