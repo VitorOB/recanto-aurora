@@ -26,7 +26,7 @@ export default function Espaco() {
             {spaces.map((space, i) => {
               const flip = i % 2 === 1;
               return (
-                <article key={space.name} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+                <article key={space.name} className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-12 lg:gap-8">
                   <div className={`${flip ? "lg:order-2 lg:col-span-6 lg:col-start-7" : "lg:col-span-6"}`}>
                     <Picture
                       src={space.image}
@@ -56,7 +56,7 @@ export default function Espaco() {
                       <thead>
                         <tr>
                           {formats.map((format) => (
-                            <th key={format} scope="col" className="pb-2 pr-4 font-serif text-[1rem] font-normal italic text-gold">
+                            <th key={format} scope="col" className="pb-2 pr-3 sm:pr-4 font-serif text-[1rem] font-normal italic text-gold">
                               {ui.formatsLabel[format]}
                             </th>
                           ))}
@@ -65,9 +65,9 @@ export default function Espaco() {
                       <tbody>
                         <tr className="border-t border-ink/15">
                           {formats.map((format) => (
-                            <td key={format} className="pr-4 pt-3 font-serif text-[1.5rem]">
+                            <td key={format} className="pr-3 pt-3 align-top font-serif text-[1.35rem] sm:pr-4 sm:text-[1.5rem]">
                               <Marked text={space.capacity[format]} />
-                              <span className="ml-1.5 font-sans text-[0.85rem] text-ink-soft">{ui.guestsUnit}</span>
+                              <span className="block font-sans text-[0.85rem] text-ink-soft sm:ml-1.5 sm:inline">{ui.guestsUnit}</span>
                             </td>
                           ))}
                         </tr>

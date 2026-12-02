@@ -31,6 +31,21 @@ const mosaic = [
   "md:col-span-4",
 ];
 
+/** Grupos incompletos (menos de 6 fotos no fim): fotos repartem a largura, sem buraco ao lado. */
+const tails: Record<number, string[]> = {
+  1: ["md:col-span-12 md:row-span-2"],
+  2: ["md:col-span-7 md:row-span-2", "md:col-span-5 md:row-span-2"],
+  3: ["md:col-span-4 md:row-span-2", "md:col-span-4 md:row-span-2", "md:col-span-4 md:row-span-2"],
+  4: ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"],
+  5: ["md:col-span-7 md:row-span-2", "md:col-span-5", "md:col-span-5", "md:col-span-6", "md:col-span-6"],
+};
+
+function tileClass(i: number, total: number) {
+  const tail = total % 6;
+  const tailStart = total - tail;
+  return tail && i >= tailStart ? tails[tail][i - tailStart] : mosaic[i % 6];
+}
+
 /**
  * Galeria: carrossel de foto grande no celular (rolagem nativa com snap)
  * e mosaico com tamanhos diferentes no desktop. Toque ou clique abre o lightbox.
@@ -121,7 +136,7 @@ export function Gallery({ photos, filters = false, label, tone = "light" }: Gall
         {visible.map((photo, i) => (
           <li
             key={photo.src}
-            className={`w-[82vw] shrink-0 snap-start sm:w-[60vw] md:w-auto md:motion-safe:animate-[fade-in_0.6s_var(--ease-out)_both] ${mosaic[i % 6]}`}
+            className={`w-[82vw] shrink-0 snap-start sm:w-[60vw] md:w-auto md:motion-safe:animate-[fade-in_0.6s_var(--ease-out)_both] ${tileClass(i, visible.length)}`}
           >
             <button
               ref={(el) => {

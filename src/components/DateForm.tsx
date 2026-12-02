@@ -102,8 +102,8 @@ export function DateForm({ defaultType = "" }: { defaultType?: string }) {
   const { fields } = dateForm;
   const hasErrors = submitted && Object.keys(errors).length > 0;
   const fieldClass = (field: Field) =>
-    `mt-1 block min-h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-[1.05rem] text-ink transition-colors duration-200 placeholder:text-ink-soft/60 focus:border-forest focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
-      errors[field] ? "border-[#a3341f]" : "border-ink/25"
+    `mt-1 block min-h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-[1.05rem] text-ink transition-colors duration-200 placeholder:text-ink-soft focus:border-forest focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+      errors[field] ? "border-[#a3341f]" : "border-ink/55"
     }`;
   const labelClass = "block font-serif text-[1.05rem] italic text-gold";
   const errorText = (field: Field) =>

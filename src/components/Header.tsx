@@ -65,7 +65,7 @@ export function Header() {
       className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,color,box-shadow] duration-500 ease-out ${
         solid
           ? "bg-porcelain/92 text-ink shadow-[0_1px_0_rgb(31_38_34/0.08)] backdrop-blur-md"
-          : "bg-transparent text-porcelain"
+          : "bg-[linear-gradient(180deg,rgb(20_43_34/0.7)_0%,rgb(20_43_34/0.35)_65%,transparent_100%)] text-porcelain"
       }`}
     >
       <div

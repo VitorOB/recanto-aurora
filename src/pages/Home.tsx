@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import { faqs, pages, photos, proof, spaces, ui } from "../content/siteConfig";
-import { whatsappLink } from "../lib/whatsapp";
 import { FinalCta, IncludedSection, RainSection } from "../components/Blocks";
 import { btn, textLink } from "../components/buttons";
 import { Faq } from "../components/Faq";
@@ -12,7 +11,6 @@ import { PageHero } from "../components/PageHero";
 import { Picture } from "../components/Picture";
 import { SectionHeading } from "../components/SectionHeading";
 import { Testimonials } from "../components/Testimonials";
-import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const page = pages.home;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -28,10 +26,9 @@ export default function Home() {
     <>
       <PageHero hero={page.hero} variant="home">
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn.champagne} sm:px-8`}>
-            <WhatsAppIcon />
+          {/* Leva ao formulário desta página: a data já vai na mensagem do WhatsApp */}
+          <a href="#consultar" className={`${btn.champagne} sm:px-8`}>
             {page.primaryCta}
-            <span className="sr-only"> {ui.opensWhatsapp}</span>
           </a>
           <span className="hidden sm:block">
             <a href="#galeria" className={btn.outlineLight}>

@@ -18,7 +18,7 @@
   --color-ink-soft: #4f5a53;    /* texto secundário (contraste 6,8:1) */
   --color-champagne: #c9a96e;   /* acento sobre fundo escuro, linhas e detalhes */
   --color-champagne-light: #dcc497;
-  --color-gold: #8a6a3a;        /* acento em texto sobre fundo claro (contraste 4,7:1) */
+  --color-gold: #7d5f33;        /* acento em texto sobre fundo claro (4,9:1 no linho, 5,6:1 na porcelana) */
   /* Alternativa vinho: --color-forest: #5a1f2b; --color-forest-deep: #42161f; */
 
   --font-serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
@@ -76,6 +76,8 @@
   padding: 0 0.12em;
   border-radius: 2px;
 }
+/* Sobre fundo escuro ou foto, o texto do marcador fica claro para manter o contraste */
+.on-dark .marker { color: var(--color-porcelain); }
 
 /* ───────────── Movimento ─────────────
  * Tudo abaixo só vale sem "reduzir movimento". Com ele, o conteúdo aparece direto.

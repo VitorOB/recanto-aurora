@@ -1,15 +1,19 @@
+import type { CSSProperties } from "react";
+import { Link } from "react-router";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { business, dateForm, navCta, pages, ui } from "../content/siteConfig";
+import { business, navCta, pages, ui } from "../content/siteConfig";
 import { whatsappLink } from "../lib/whatsapp";
 import { isFilled } from "../lib/text";
 import { btn, textLink } from "../components/buttons";
 import { DateForm } from "../components/DateForm";
 import { Marked } from "../components/Marked";
-import { PageHero } from "../components/PageHero";
+import { Picture } from "../components/Picture";
 import { Label } from "../components/SectionHeading";
+import { sizes } from "../lib/images";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
 const page = pages.consultarData;
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default function ConsultarData() {
   const { address } = business;
@@ -19,25 +23,51 @@ export default function ConsultarData() {
 
   return (
     <>
-      <PageHero hero={page.hero} crumb={navCta.label} />
+      {/* Topo curto: título e formulário já na primeira tela */}
+      <section className="on-dark bg-forest pb-16 pt-28 text-porcelain sm:pt-32 lg:pb-24 lg:pt-40">
+        <div className="mx-auto grid max-w-[88rem] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-14">
+          <div className="lg:col-span-5 lg:pt-4">
+            <nav aria-label={ui.breadcrumbLabel} className="hero-in text-[0.85rem] text-porcelain/80" style={delay(0)}>
+              <ol className="flex items-center gap-2.5">
+                <li>
+                  <Link to="/" className="transition-colors hover:text-porcelain">
+                    {ui.homeCrumb}
+                  </Link>
+                </li>
+                <li aria-hidden="true" className="h-px w-5 bg-porcelain/50" />
+                <li aria-current="page" className="text-porcelain">
+                  {navCta.label}
+                </li>
+              </ol>
+            </nav>
+            <h1 className="hero-in mt-6 max-w-[14ch] text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-[4.2rem]" style={delay(80)}>
+              <Marked text={page.hero.title} />
+            </h1>
+            <p className="hero-in mt-5 max-w-md leading-[1.7] text-porcelain/85 sm:text-lg" style={delay(160)}>
+              <Marked text={page.hero.subtitle} />
+            </p>
+          </div>
+          <div
+            className="hero-in bg-porcelain p-6 text-ink sm:p-10 lg:col-span-6 lg:col-start-7 lg:p-12"
+            role="region"
+            aria-label={page.formLabel}
+            style={delay(240)}
+          >
+            <DateForm />
+          </div>
+        </div>
+      </section>
 
-      <section className="py-24 lg:py-36">
-        <div className="mx-auto grid max-w-[88rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-14">
-          <div className="lg:col-span-7" role="region" aria-labelledby="form-titulo" data-reveal>
-            <Label>{page.formLabel}</Label>
-            <h2 id="form-titulo" className="mt-6 text-[2.3rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]">
-              {dateForm.title}
-            </h2>
-            <p className="mt-6 max-w-xl leading-[1.75] text-ink-soft">{dateForm.text}</p>
-            <div className="mt-12 max-w-2xl">
-              <DateForm />
-            </div>
+      <section className="py-20 lg:py-32">
+        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-14">
+          <div className="relative hidden min-h-[28rem] lg:col-span-6 lg:block" data-reveal="image">
+            <Picture src={page.hero.image} alt={page.hero.imageAlt} sizes="50vw" widths={sizes.card} fill shape="rect" />
           </div>
 
           {/* Contato: painel verde que avança sobre a coluna no desktop */}
           <aside
             aria-labelledby="contato-titulo"
-            className="on-dark self-start bg-forest p-8 text-porcelain sm:p-10 lg:col-span-4 lg:col-start-9 lg:-mt-56 lg:p-12"
+            className="on-dark bg-forest p-8 text-porcelain sm:p-10 lg:col-span-5 lg:col-start-8 lg:p-12"
             data-reveal
           >
             <Label tone="dark">{page.contactLabel}</Label>
@@ -95,7 +125,7 @@ export default function ConsultarData() {
                 </div>
               </div>
             </address>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn.champagne} mt-10 w-full`}>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn.outlineLight} mt-10 w-full`}>
               <WhatsAppIcon />
               {page.whatsappCta}
               <span className="sr-only"> {ui.opensWhatsapp}</span>

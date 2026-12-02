@@ -121,7 +121,7 @@ export function AmenitiesList() {
 
 export function FinalCta({ defaultType = "" }: { defaultType?: string }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-forest py-28 text-porcelain lg:py-40" aria-labelledby="consultar-data-titulo">
+    <section id="consultar" className="on-dark relative overflow-hidden bg-forest py-28 text-porcelain lg:py-40" aria-labelledby="consultar-data-titulo">
       <div className="mx-auto grid max-w-[88rem] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-14">
         <div className="lg:col-span-5">
           <SectionHeading label={shared.finalCtaEyebrow} title={dateForm.title} text={dateForm.text} tone="dark" id="consultar-data-titulo" />

@@ -284,11 +284,6 @@ export const photos: Photo[] = [
     caption: "Salão das janelas, área coberta",
   },
   {
-    src: unsplash("1507504031003-b417219a0fde"), width: 1500, height: 1000, category: "decoracao",
-    alt: "Placa de madeira com as palavras Mr & Mrs pendurada entre galhos com flores brancas",
-    caption: "Detalhe da decoração",
-  },
-  {
     src: unsplash("1523438885200-e635ba2c371e"), width: 1000, height: 1500, category: "cerimonia",
     alt: "Gazebo branco decorado com flores ao fim de um corredor de cadeiras brancas e tapete rosa",
     caption: "Altar no gazebo",
@@ -304,14 +299,9 @@ export const photos: Photo[] = [
     caption: "Alianças",
   },
   {
-    src: unsplash("1522673607200-164d1b6ce486"), width: 1500, height: 1000, category: "cerimonia",
+    src: unsplash("1522673607200-164d1b6ce486"), width: 1500, height: 1000, category: "espaco",
     alt: "Duas cadeiras brancas decoradas com flores sobre o gramado, à beira de um lago",
-    caption: "Cadeiras dos noivos no gramado",
-  },
-  {
-    src: unsplash("1519167758481-83f550bb49b3"), width: 1550, height: 1000, category: "espaco",
-    alt: "Salão de banquetes com mesas redondas, toalhas claras, cadeiras douradas e lustres acesos",
-    caption: "Salão montado para jantar",
+    caption: "Jardim à beira do lago",
   },
   {
     src: unsplash("1467810563316-b5476525c0f9"), width: 1500, height: 1000, category: "recepcao",
@@ -342,11 +332,6 @@ export const photos: Photo[] = [
     src: unsplash("1546032996-6dfacbacbf3f"), width: 1000, height: 1410, category: "cerimonia",
     alt: "Noivos abraçados, cobertos pelo véu, em um campo de trigo ao entardecer",
     caption: "Fotos dos noivos ao entardecer",
-  },
-  {
-    src: unsplash("1600585154340-be6161a56a0c"), width: 1500, height: 1000, category: "espaco",
-    alt: "Casa de madeira e vidro com luzes acesas, árvore grande e gramado ao anoitecer",
-    caption: "Casa-sede ao anoitecer",
   },
   {
     src: unsplash("1520342868574-5fa3804e551c"), width: 1500, height: 1000, category: "recepcao",
@@ -605,7 +590,7 @@ export const pages = {
       detailImage: unsplash("1515934751635-c81c6bc9a2d8"),
       detailImageAlt: "Duas alianças douradas sobre um buquê de rosas cor-de-rosa",
     },
-    primaryCta: "Consultar data no WhatsApp",
+    primaryCta: "Consultar minha data",
     secondaryCta: "Ver fotos do espaço",
     facts: [
       { value: facts.maxGuests, label: "convidados, no máximo" },
