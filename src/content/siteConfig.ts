@@ -78,9 +78,9 @@ export const business = {
   name: "Recanto Aurora",
   shortDescription: "Espaço para casamentos, aniversários, formaturas e eventos corporativos.",
   /** Só números, com DDI e DDD. Ex.: "5531999999999". Vazio = o WhatsApp abre para a pessoa escolher o contato. */
-  whatsapp: "",
+  whatsapp: "5531993628211",
   /** Telefone como aparece no Google, ex.: "(31) 99999-9999" */
-  phoneDisplay: "[telefone]",
+  phoneDisplay: "(31) 99362-8211",
   email: "[e-mail]",
   address: {
     street: "[rua e número]",
